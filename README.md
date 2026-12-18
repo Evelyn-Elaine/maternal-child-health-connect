@@ -48,7 +48,7 @@ The application is designed as a browser-based dashboard that runs locally in a 
 Main components
 
 Component| Function
-"mch-dashboard.html"| Contains the dashboard interface, data and interactive visualisations.
+"index.html"| Contains the dashboard interface, data and interactive visualisations.
 Web browser| Runs the dashboard and displays its interactive features.
 
 Data sources
@@ -62,7 +62,7 @@ The data support country-level comparisons and reporting-year analysis.
 
 ## 4.  HOW TO RUN THE APPLICATION
 
-Online access
+### Online access
 
 The dashboard is publicly accessible through GitHub Pages:
 
@@ -70,26 +70,33 @@ The dashboard is publicly accessible through GitHub Pages:
 
 Users can open the link in a web browser without installing additional software.
 
-Run locally
+### Run Locally
 
 1. Download or clone this repository.
-2. Locate the "index.html" file.
-3. Open "index.html" in a web browser.
+2. Locate the index.html file.
+3. Open index.html in a web browser.
 4. Use the dashboard controls to select indicators, countries and reporting years.
 
-System requirements
+### Try Omarchy Environment
+
+The application was developed and tested in the Try Omarchy Linux environment. It uses Chromium in application mode to display the dashboard as a standalone browser-based application.
+
+The launch.sh script starts the dashboard, while install.sh creates an application launcher for easy access.
+
+
+### System Requirements
 
 - A modern web browser.
 - An internet connection for accessing the online version.
   
 
-- Development environment
+  ### Development Environment
 
 The application was developed and tested in the Try Omarchy Linux environment. It uses Chromium in application mode to display the dashboard as a standalone browser-based application.
 
 The project can also be accessed online through GitHub Pages without requiring users to install Omarchy.
 
-## 5.  LIMITATIONS
+## 5.  Limitations
 
 - The dashboard currently focuses on two indicators: antenatal care (ANC) coverage and DTP3 immunisation coverage.
 - The availability of data varies across countries and reporting years.
