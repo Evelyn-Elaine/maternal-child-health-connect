@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCH Health Dashboard</title>
+<style>
+:root{--ink:#172b4d;--muted:#667085;--line:#e6eaf0;--blue:#2563eb;--bg:#f5f7fb;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:#123b63;color:white;padding:25px clamp(18px,4vw,48px)}
+header h1{margin:0;font-size:clamp(23px,3vw,32px)}header p{margin:5px 0 0;color:#d7e6f4}
+main{max-width:1180px;margin:26px auto;padding:0 18px}
+.panel,.metric{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 3px 14px #102a4308}
+.controls{padding:20px;margin-bottom:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;align-items:end}
+label{display:block;font-weight:650;font-size:13px;margin-bottom:7px;color:#344054}
+select{width:100%;padding:11px 12px;border:1px solid #cfd7e3;border-radius:9px;background:white;color:var(--ink);font:inherit}
+select[multiple]{height:120px}
+.hint{font-size:12px;color:var(--muted);margin-top:5px}
+button{border:0;border-radius:9px;background:var(--blue);color:white;font-weight:650;padding:12px 18px;font:inherit;cursor:pointer}
+button:hover{background:#1d4ed8}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:18px}
+.metric{padding:17px 19px}.metric .k{font-size:12px;color:var(--muted);font-weight:650;text-transform:uppercase;letter-spacing:.04em}
+.metric .v{font-size:25px;font-weight:750;margin-top:5px}.metric .s{font-size:12px;color:var(--muted)}
+.chart-panel{padding:20px;margin-bottom:18px}.chart-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+h2{font-size:18px;margin:0 0 4px}.sub{color:var(--muted);font-size:13px}
+#chart{width:100%;height:390px;display:block;margin-top:10px}
+.table-wrap{overflow-x:auto}.table{width:100%;border-collapse:collapse;margin-top:12px}.table th,.table td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line)}.table th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.status{padding:12px 14px;border-radius:9px;background:#eff6ff;color:#1e40af;margin-bottom:16px;font-size:13px}
+.empty{padding:35px;text-align:center;color:var(--muted)}
+footer{color:var(--muted);font-size:12px;padding:8px 2px 30px}
+@media(max-width:600px){#chart{height:310px}.controls{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>Maternal and Child Health Dashboard</h1><p>Country comparison of ANC and DTP3 coverage over time</p></header>
+<main>
+<div class="status" id="status">Choose an indicator, countries and reporting year, then select Compare. Historical years are matched to that exact year.</div>
+<section class="panel controls">
+ <div><label for="indicator">Indicator</label><select id="indicator"><option value="ANC">Antenatal care (ANC)</option><option value="DTP3">DTP3 immunisation</option></select></div>
+ <div><label for="countries">Countries</label><select id="countries" multiple></select><div class="hint">Use Ctrl (Windows/Linux) or ⌘ (Mac) to select more than one.</div></div>
+ <div><label for="year">Reporting year</label><select id="year"><option value="latest">Latest available</option></select></div>
+ <div><button id="compare" type="button">Compare countries</button></div>
+</section>
+<section class="metrics" id="metrics"></section>
+<section class="panel chart-panel">
+ <div class="chart-head"><div><h2 id="chartTitle">Country comparison</h2><div class="sub" id="chartSubtitle">Coverage percentage</div></div></div>
+ <svg id="chart" viewBox="0 0 900 390" role="img" aria-label="Country coverage comparison chart"></svg>
+</section>
+<section class="panel chart-panel">
+ <h2>Comparison data</h2><div class="sub">Values shown are from the selected reporting year. Countries without a record for that exact year are identified.</div>
+ <div class="table-wrap"><table class="table"><thead><tr><th>Country</th><th>Year</th><th>Coverage</th></tr></thead><tbody id="results"></tbody></table></div>
+</section>
+<footer>Source: supplied ANC and DTP3 cleaned CSV datasets. “Latest available” uses each selected country's most recent available record; a selected historical year uses exact-year records only.</footer>
+</main>
+<script>
+const DATA = {"ANC": [{"country_code": "GHA", "country": "Ghana", "year": 1993, "coverage_percent": 58.9}, {"country_code": "GHA", "country": "Ghana", "year": 1998, "coverage_percent": 62.3}, {"country_code": "GHA", "country": "Ghana", "year": 2003, "coverage_percent": 69.4}, {"country_code": "GHA", "country": "Ghana", "year": 2007, "coverage_percent": 76.7}, {"country_code": "GHA", "country": "Ghana", "year": 2008, "coverage_percent": 78.2}, {"country_code": "GHA", "country": "Ghana", "year": 2011, "coverage_percent": 86.6}, {"country_code": "GHA", "country": "Ghana", "year": 2014, "coverage_percent": 87.3}, {"country_code": "GHA", "country": "Ghana", "year": 2017, "coverage_percent": 89.3}, {"country_code": "GHA", "country": "Ghana", "year": 2018, "coverage_percent": 85.0}, {"country_code": "GHA", "country": "Ghana", "year": 2022, "coverage_percent": 87.8}, {"country_code": "KEN", "country": "Kenya", "year": 1993, "coverage_percent": 63.9}, {"country_code": "KEN", "country": "Kenya", "year": 1998, "coverage_percent": 60.8}, {"country_code": "KEN", "country": "Kenya", "year": 2003, "coverage_percent": 52.3}, {"country_code": "KEN", "country": "Kenya", "year": 2009, "coverage_percent": 47.1}, {"country_code": "KEN", "country": "Kenya", "year": 2014, "coverage_percent": 57.6}, {"country_code": "KEN", "country": "Kenya", "year": 2015, "coverage_percent": 62.5}, {"country_code": "KEN", "country": "Kenya", "year": 2022, "coverage_percent": 66.0}, {"country_code": "NGA", "country": "Nigeria", "year": 1990, "coverage_percent": 52.0}, {"country_code": "NGA", "country": "Nigeria", "year": 1999, "coverage_percent": 47.3}, {"country_code": "NGA", "country": "Nigeria", "year": 2003, "coverage_percent": 47.4}, {"country_code": "NGA", "country": "Nigeria", "year": 2008, "coverage_percent": 44.8}, {"country_code": "NGA", "country": "Nigeria", "year": 2011, "coverage_percent": 56.6}, {"country_code": "NGA", "country": "Nigeria", "year": 2013, "coverage_percent": 51.1}, {"country_code": "NGA", "country": "Nigeria", "year": 2017, "coverage_percent": 49.1}, {"country_code": "NGA", "country": "Nigeria", "year": 2018, "coverage_percent": 56.8}, {"country_code": "NGA", "country": "Nigeria", "year": 2021, "coverage_percent": 60.4}, {"country_code": "NGA", "country": "Nigeria", "year": 2021, "coverage_percent": 51.5}, {"country_code": "NGA", "country": "Nigeria", "year": 2024, "coverage_percent": 52.4}, {"country_code": "ZAF", "country": "South Africa", "year": 1998, "coverage_percent": 73.1}, {"country_code": "ZAF", "country": "South Africa", "year": 2003, "coverage_percent": 56.1}, {"country_code": "ZAF", "country": "South Africa", "year": 2008, "coverage_percent": 87.1}, {"country_code": "ZAF", "country": "South Africa", "year": 2016, "coverage_percent": 75.5}], "DTP3": [{"country_code": "DEU", "country": "Germany", "year": 2000, "coverage_percent": 90.0}, {"country_code": "DEU", "country": "Germany", "year": 2001, "coverage_percent": 93.0}, {"country_code": "DEU", "country": "Germany", "year": 2002, "coverage_percent": 93.0}, {"country_code": "DEU", "country": "Germany", "year": 2003, "coverage_percent": 97.0}, {"country_code": "DEU", "country": "Germany", "year": 2004, "coverage_percent": 96.0}, {"country_code": "DEU", "country": "Germany", "year": 2005, "coverage_percent": 96.0}, {"country_code": "DEU", "country": "Germany", "year": 2006, "coverage_percent": 96.0}, {"country_code": "DEU", "country": "Germany", "year": 2007, "coverage_percent": 96.0}, {"country_code": "DEU", "country": "Germany", "year": 2008, "coverage_percent": 96.0}, {"country_code": "DEU", "country": "Germany", "year": 2009, "coverage_percent": 96.0}, {"country_code": "DEU", "country": "Germany", "year": 2010, "coverage_percent": 96.0}, {"country_code": "DEU", "country": "Germany", "year": 2011, "coverage_percent": 95.0}, {"country_code": "DEU", "country": "Germany", "year": 2012, "coverage_percent": 95.0}, {"country_code": "DEU", "country": "Germany", "year": 2013, "coverage_percent": 93.0}, {"country_code": "DEU", "country": "Germany", "year": 2014, "coverage_percent": 93.0}, {"country_code": "DEU", "country": "Germany", "year": 2015, "coverage_percent": 93.0}, {"country_code": "DEU", "country": "Germany", "year": 2016, "coverage_percent": 91.0}, {"country_code": "DEU", "country": "Germany", "year": 2017, "coverage_percent": 91.0}, {"country_code": "DEU", "country": "Germany", "year": 2018, "coverage_percent": 91.0}, {"country_code": "DEU", "country": "Germany", "year": 2019, "coverage_percent": 91.0}, {"country_code": "DEU", "country": "Germany", "year": 2020, "coverage_percent": 91.0}, {"country_code": "DEU", "country": "Germany", "year": 2021, "coverage_percent": 92.0}, {"country_code": "DEU", "country": "Germany", "year": 2022, "coverage_percent": 89.0}, {"country_code": "DEU", "country": "Germany", "year": 2023, "coverage_percent": 89.0}, {"country_code": "DEU", "country": "Germany", "year": 2024, "coverage_percent": 89.0}, {"country_code": "DEU", "country": "Germany", "year": 2025, "coverage_percent": 89.0}, {"country_code": "GHA", "country": "Ghana", "year": 2000, "coverage_percent": 88.0}, {"country_code": "GHA", "country": "Ghana", "year": 2001, "coverage_percent": 79.0}, {"country_code": "GHA", "country": "Ghana", "year": 2002, "coverage_percent": 78.0}, {"country_code": "GHA", "country": "Ghana", "year": 2003, "coverage_percent": 80.0}, {"country_code": "GHA", "country": "Ghana", "year": 2004, "coverage_percent": 80.0}, {"country_code": "GHA", "country": "Ghana", "year": 2005, "coverage_percent": 84.0}, {"country_code": "GHA", "country": "Ghana", "year": 2006, "coverage_percent": 84.0}, {"country_code": "GHA", "country": "Ghana", "year": 2007, "coverage_percent": 94.0}, {"country_code": "GHA", "country": "Ghana", "year": 2008, "coverage_percent": 93.0}, {"country_code": "GHA", "country": "Ghana", "year": 2009, "coverage_percent": 94.0}, {"country_code": "GHA", "country": "Ghana", "year": 2010, "coverage_percent": 94.0}, {"country_code": "GHA", "country": "Ghana", "year": 2011, "coverage_percent": 91.0}, {"country_code": "GHA", "country": "Ghana", "year": 2012, "coverage_percent": 92.0}, {"country_code": "GHA", "country": "Ghana", "year": 2013, "coverage_percent": 90.0}, {"country_code": "GHA", "country": "Ghana", "year": 2014, "coverage_percent": 98.0}, {"country_code": "GHA", "country": "Ghana", "year": 2015, "coverage_percent": 89.0}, {"country_code": "GHA", "country": "Ghana", "year": 2016, "coverage_percent": 93.0}, {"country_code": "GHA", "country": "Ghana", "year": 2017, "coverage_percent": 99.0}, {"country_code": "GHA", "country": "Ghana", "year": 2018, "coverage_percent": 97.0}, {"country_code": "GHA", "country": "Ghana", "year": 2019, "coverage_percent": 97.0}, {"country_code": "GHA", "country": "Ghana", "year": 2020, "coverage_percent": 94.0}, {"country_code": "GHA", "country": "Ghana", "year": 2021, "coverage_percent": 98.0}, {"country_code": "GHA", "country": "Ghana", "year": 2022, "coverage_percent": 99.0}, {"country_code": "GHA", "country": "Ghana", "year": 2023, "coverage_percent": 95.0}, {"country_code": "GHA", "country": "Ghana", "year": 2024, "coverage_percent": 95.0}, {"country_code": "GHA", "country": "Ghana", "year": 2025, "coverage_percent": 99.0}, {"country_code": "KEN", "country": "Kenya", "year": 2000, "coverage_percent": 82.0}, {"country_code": "KEN", "country": "Kenya", "year": 2001, "coverage_percent": 80.0}, {"country_code": "KEN", "country": "Kenya", "year": 2002, "coverage_percent": 84.0}, {"country_code": "KEN", "country": "Kenya", "year": 2003, "coverage_percent": 73.0}, {"country_code": "KEN", "country": "Kenya", "year": 2004, "coverage_percent": 73.0}, {"country_code": "KEN", "country": "Kenya", "year": 2005, "coverage_percent": 76.0}, {"country_code": "KEN", "country": "Kenya", "year": 2006, "coverage_percent": 80.0}, {"country_code": "KEN", "country": "Kenya", "year": 2007, "coverage_percent": 81.0}, {"country_code": "KEN", "country": "Kenya", "year": 2008, "coverage_percent": 88.0}, {"country_code": "KEN", "country": "Kenya", "year": 2009, "coverage_percent": 88.0}, {"country_code": "KEN", "country": "Kenya", "year": 2010, "coverage_percent": 90.0}, {"country_code": "KEN", "country": "Kenya", "year": 2011, "coverage_percent": 96.0}, {"country_code": "KEN", "country": "Kenya", "year": 2012, "coverage_percent": 94.0}, {"country_code": "KEN", "country": "Kenya", "year": 2013, "coverage_percent": 87.0}, {"country_code": "KEN", "country": "Kenya", "year": 2014, "coverage_percent": 92.0}, {"country_code": "KEN", "country": "Kenya", "year": 2015, "coverage_percent": 89.0}, {"country_code": "KEN", "country": "Kenya", "year": 2016, "coverage_percent": 88.0}, {"country_code": "KEN", "country": "Kenya", "year": 2017, "coverage_percent": 81.0}, {"country_code": "KEN", "country": "Kenya", "year": 2018, "coverage_percent": 91.0}, {"country_code": "KEN", "country": "Kenya", "year": 2019, "coverage_percent": 93.0}, {"country_code": "KEN", "country": "Kenya", "year": 2020, "coverage_percent": 93.0}, {"country_code": "KEN", "country": "Kenya", "year": 2021, "coverage_percent": 95.0}, {"country_code": "KEN", "country": "Kenya", "year": 2022, "coverage_percent": 94.0}, {"country_code": "KEN", "country": "Kenya", "year": 2023, "coverage_percent": 93.0}, {"country_code": "KEN", "country": "Kenya", "year": 2024, "coverage_percent": 91.0}, {"country_code": "KEN", "country": "Kenya", "year": 2025, "coverage_percent": 88.0}, {"country_code": "NGA", "country": "Nigeria", "year": 2000, "coverage_percent": 29.0}, {"country_code": "NGA", "country": "Nigeria", "year": 2001, "coverage_percent": 27.0}, {"country_code": "NGA", "country": "Nigeria", "year": 2002, "coverage_percent": 25.0}, {"country_code": "NGA", "country": "Nigeria", "year": 2003, "coverage_percent": 29.0}, {"country_code": "NGA", "country": "Nigeria", "year": 2004, "coverage_percent": 33.0}, {"country_code": "NGA", "country": "Nigeria", "year": 2005, "coverage_percent": 36.0}, {"country_code": "NGA", "country": "Nigeria", "year": 2006, "coverage_percent": 40.0}, {"country_code": "NGA", "country": "Nigeria", "year": 2007, "coverage_percent": 42.0}, {"country_code": "NGA", "country": "Nigeria", "year": 2008, "coverage_percent": 53.0}, {"country_code": "NGA", "country": "Nigeria", "year": 2009, "coverage_percent": 63.0}, {"country_code": "NGA", "country": "Nigeria", "year": 2010, "coverage_percent": 56.0}, {"country_code": "NGA", "country": "Nigeria", "year": 2011, "coverage_percent": 49.0}, {"country_code": "NGA", "country": "Nigeria", "year": 2012, "coverage_percent": 42.0}, {"country_code": "NGA", "country": "Nigeria", "year": 2013, "coverage_percent": 43.0}, {"country_code": "NGA", "country": "Nigeria", "year": 2014, "coverage_percent": 43.0}, {"country_code": "NGA", "country": "Nigeria", "year": 2015, "coverage_percent": 42.0}, {"country_code": "NGA", "country": "Nigeria", "year": 2016, "coverage_percent": 53.0}, {"country_code": "NGA", "country": "Nigeria", "year": 2017, "coverage_percent": 55.0}, {"country_code": "NGA", "country": "Nigeria", "year": 2018, "coverage_percent": 61.0}, {"country_code": "NGA", "country": "Nigeria", "year": 2019, "coverage_percent": 66.0}, {"country_code": "NGA", "country": "Nigeria", "year": 2020, "coverage_percent": 62.0}, {"country_code": "NGA", "country": "Nigeria", "year": 2021, "coverage_percent": 50.0}, {"country_code": "NGA", "country": "Nigeria", "year": 2022, "coverage_percent": 55.0}, {"country_code": "NGA", "country": "Nigeria", "year": 2023, "coverage_percent": 63.0}, {"country_code": "NGA", "country": "Nigeria", "year": 2024, "coverage_percent": 63.0}, {"country_code": "NGA", "country": "Nigeria", "year": 2025, "coverage_percent": 62.0}, {"country_code": "ZAF", "country": "South Africa", "year": 2000, "coverage_percent": 73.0}, {"country_code": "ZAF", "country": "South Africa", "year": 2001, "coverage_percent": 71.0}, {"country_code": "ZAF", "country": "South Africa", "year": 2002, "coverage_percent": 70.0}, {"country_code": "ZAF", "country": "South Africa", "year": 2003, "coverage_percent": 69.0}, {"country_code": "ZAF", "country": "South Africa", "year": 2004, "coverage_percent": 74.0}, {"country_code": "ZAF", "country": "South Africa", "year": 2005, "coverage_percent": 81.0}, {"country_code": "ZAF", "country": "South Africa", "year": 2006, "coverage_percent": 84.0}, {"country_code": "ZAF", "country": "South Africa", "year": 2007, "coverage_percent": 85.0}, {"country_code": "ZAF", "country": "South Africa", "year": 2008, "coverage_percent": 82.0}, {"country_code": "ZAF", "country": "South Africa", "year": 2009, "coverage_percent": 81.0}, {"country_code": "ZAF", "country": "South Africa", "year": 2010, "coverage_percent": 77.0}, {"country_code": "ZAF", "country": "South Africa", "year": 2011, "coverage_percent": 75.0}, {"country_code": "ZAF", "country": "South Africa", "year": 2012, "coverage_percent": 71.0}, {"country_code": "ZAF", "country": "South Africa", "year": 2013, "coverage_percent": 81.0}, {"country_code": "ZAF", "country": "South Africa", "year": 2014, "coverage_percent": 85.0}, {"country_code": "ZAF", "country": "South Africa", "year": 2015, "coverage_percent": 85.0}, {"country_code": "ZAF", "country": "South Africa", "year": 2016, "coverage_percent": 85.0}, {"country_code": "ZAF", "country": "South Africa", "year": 2017, "coverage_percent": 84.0}, {"country_code": "ZAF", "country": "South Africa", "year": 2018, "coverage_percent": 82.0}, {"country_code": "ZAF", "country": "South Africa", "year": 2019, "coverage_percent": 85.0}, {"country_code": "ZAF", "country": "South Africa", "year": 2020, "coverage_percent": 84.0}, {"country_code": "ZAF", "country": "South Africa", "year": 2021, "coverage_percent": 86.0}, {"country_code": "ZAF", "country": "South Africa", "year": 2022, "coverage_percent": 85.0}, {"country_code": "ZAF", "country": "South Africa", "year": 2023, "coverage_percent": 79.0}, {"country_code": "ZAF", "country": "South Africa", "year": 2024, "coverage_percent": 74.0}, {"country_code": "ZAF", "country": "South Africa", "year": 2025, "coverage_percent": 65.0}]};
+const $ = id => document.getElementById(id);
+let lastRows=[];
+function rowsForIndicator(){return DATA[$('indicator').value] || []}
+function countryNames(){return [...new Set(rowsForIndicator().map(r=>r.country))].sort()}
+function selectedCountries(){return [...$('countries').selectedOptions].map(o=>o.value)}
+function populateCountries(){
+ const prev=selectedCountries(), names=countryNames(), sel=$('countries');
+ sel.innerHTML='';
+ names.forEach((name,i)=>{const o=document.createElement('option');o.value=name;o.textContent=name;o.selected=prev.includes(name)||(!prev.length&&i<Math.min(3,names.length));sel.appendChild(o)});
+ populateYears();
+}
+function populateYears(){
+ const years=[...new Set(rowsForIndicator().map(r=>Number(r.year)))].sort((a,b)=>b-a);
+ const sel=$('year'), old=sel.value;
+ sel.innerHTML='<option value="latest">Latest available</option>'+years.map(y=>`<option value="${y}">${y}</option>`).join('');
+ if(old!=='latest'&&years.includes(Number(old)))sel.value=old;else sel.value='latest';
+}
+function getComparison(){
+ const chosen=selectedCountries(), all=rowsForIndicator(), year=$('year').value;
+ return chosen.map(country=>{
+   const cr=all.filter(r=>r.country===country).sort((a,b)=>Number(a.year)-Number(b.year));
+   const found=year==='latest'?(cr.at(-1)||null):(cr.find(r=>Number(r.year)===Number(year))||null);
+   return found?{...found,missing:false}:{country,year:year==='latest'?'—':Number(year),coverage_percent:null,missing:true};
+ });
+}
+function render(){
+ const result=getComparison();lastRows=result;
+ const valid=result.filter(r=>!r.missing);
+ const indicator=$('indicator').value, year=$('year').value;
+ $('chartTitle').textContent=(indicator==='ANC'?'ANC':'DTP3')+' country comparison';
+ $('chartSubtitle').textContent=year==='latest'?'Latest available value for each selected country':`Reporting year: ${year} · Exact-year matching`;
+ $('status').textContent=year==='latest'?'Showing each selected country’s latest available record.':'Showing records for '+year+' only. Countries without a record for '+year+' are not substituted with newer years.';
+ $('metrics').innerHTML=[
+  ['Countries selected',result.length],
+  ['Countries with data',valid.length],
+  ['Reporting year',year==='latest'?'Latest available':year],
+  ['Average coverage',valid.length?(valid.reduce((s,r)=>s+Number(r.coverage_percent),0)/valid.length).toFixed(1)+'%':'—']
+ ].map(([k,v])=>`<div class="metric"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${k==='Average coverage'?'Among countries with data':''}</div></div>`).join('');
+ $('results').innerHTML=result.map(r=>`<tr><td>${escapeHtml(r.country)}</td><td>${r.missing?'No record':r.year}</td><td>${r.missing?'—':Number(r.coverage_percent).toFixed(1)+'%'}</td></tr>`).join('')||'<tr><td colspan="3">Select at least one country.</td></tr>';
+ drawChart(valid);
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function drawChart(data){
+ const svg=$('chart'), W=900,H=390,left=65,right=35,top=28,bottom=80,plotH=H-top-bottom,plotW=W-left-right;
+ let out='';
+ for(let v=0;v<=100;v+=20){const y=top+plotH-(v/100)*plotH;out+=`<line x1="${left}" y1="${y}" x2="${W-right}" y2="${y}" stroke="#e6eaf0"/><text x="${left-12}" y="${y+4}" text-anchor="end" fill="#667085" font-size="12">${v}%</text>`}
+ if(!data.length){out+=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="#667085" font-size="16">No records for the selected year</text>`}
+ else {
+  const gap=plotW/data.length, bw=Math.min(90,gap*.55);
+  data.forEach((r,i)=>{const val=Math.max(0,Math.min(100,Number(r.coverage_percent))),h=plotH*val/100,x=left+i*gap+(gap-bw)/2,y=top+plotH-h;
+   out+=`<rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="6" fill="#3276bd"/><text x="${x+bw/2}" y="${y-9}" text-anchor="middle" fill="#172b4d" font-size="13" font-weight="700">${val.toFixed(1)}%</text><text x="${x+bw/2}" y="${top+plotH+23}" text-anchor="middle" fill="#344054" font-size="12">${escapeHtml(r.country)}</text><text x="${x+bw/2}" y="${top+plotH+42}" text-anchor="middle" fill="#667085" font-size="11">${r.year}</text>`;
+  });
+ }
+ svg.innerHTML=out;
+}
+$('indicator').addEventListener('change',()=>{populateCountries();render()});
+$('countries').addEventListener('change',()=>render());
+$('year').addEventListener('change',()=>render());
+$('compare').addEventListener('click',()=>render());
+populateCountries();render();
+</script>
+</body></html>
