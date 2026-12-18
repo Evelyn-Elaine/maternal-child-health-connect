@@ -25,19 +25,19 @@ The dashboard provides an interactive interface that allows users to:
 * Compare indicator values across multiple countries.
 * Explore trends and differences through visualisations.
 
-### Dashboard overview
+### Dashboard Overview
 
 ![Dashboard overview](dashboard-overview.png.jpeg)
 
 
 
-### DTP3 immunisation comparison
+### DTP3 Immunisation Comparison
 
 ![DTP3 comparison](dtp3-comparison.png.jpeg)
 
 
 
-### Country comparison
+### Country Comparison
 
 ![Country comparison](country-comparison.png.jpeg)
 
