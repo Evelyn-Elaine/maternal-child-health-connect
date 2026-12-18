@@ -76,9 +76,10 @@ The datasets are provided in JSON format and contain country-level maternal and 
 
 ### Datasets
 
-File| Indicator| WHO Indicator Code
-"anc_data.json"| Antenatal Care (ANC) coverage| WHS4_154
-"DTP3_DATA.JSON"| DTP3 immunization coverage| WHS4_100
+| File | Indicator | WHO Indicator Code |
+|---|---|---|
+| anc_data.json | Antenatal Care (ANC) coverage | WHS4_154 |
+| DTP3_DATA.JSON | DTP3 immunization coverage | WHS4_100 |
 
 ### Country Coverage
 
