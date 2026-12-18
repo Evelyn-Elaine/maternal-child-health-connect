@@ -1,6 +1,6 @@
 Maternal and Child Health Connect
 
-1. Project overview
+##1. Project overview
 
 Maternal and Child Health Connect is an interactive digital health dashboard developed as part of the MSc Global Public Health programme at Deggendorf Institute of Technology.
 
@@ -15,7 +15,7 @@ Users can select countries, choose reporting years, explore individual indicator
 
 The project demonstrates how digital tools can make public health data more accessible and support the monitoring and comparison of maternal and child health indicators.
 
-2. Demonstration
+##2. Demonstration
 
 The dashboard provides an interactive interface that allows users to:
 
@@ -41,7 +41,7 @@ The dashboard provides an interactive interface that allows users to:
 
 ![Country comparison](country-comparison.png.jpeg)
 
-3. System design
+##3. System design
 
 The application is designed as a browser-based dashboard that runs locally in a web browser without requiring a separate backend server.
 
@@ -59,4 +59,40 @@ The project uses maternal and child health indicator data from international pub
 * World Bank
 
 The data support country-level comparisons and reporting-year analysis.
+
+##4. How to run the application
+
+Online access
+
+The dashboard is publicly accessible through GitHub Pages:
+
+"Open Maternal and Child Health Connect" (https://evelyn-elaine.github.io/maternal-child-health-connect/)
+
+Users can open the link in a web browser without installing additional software.
+
+Run locally
+
+1. Download or clone this repository.
+2. Locate the "index.html" file.
+3. Open "index.html" in a web browser.
+4. Use the dashboard controls to select indicators, countries and reporting years.
+
+System requirements
+
+- A modern web browser.
+- An internet connection for accessing the online version.
+  
+
+- Development environment
+
+The application was developed and tested in the Try Omarchy Linux environment. It uses Chromium in application mode to display the dashboard as a standalone browser-based application.
+
+The project can also be accessed online through GitHub Pages without requiring users to install Omarchy.
+
+##5. Limitations
+
+- The dashboard currently focuses on two indicators: antenatal care (ANC) coverage and DTP3 immunisation coverage.
+- The availability of data varies across countries and reporting years.
+- The dashboard presents available data for comparison and does not provide real-time health information.
+- The application is intended for public health data exploration and educational purposes, rather than individual clinical decision-making.
 
