@@ -87,12 +87,14 @@ The dashboard is publicly accessible through GitHub Pages:
 
 Users can open the link in a web browser without installing additional software.
 
-### Run Locally
 
+### Run Locally
 1. Download or clone this repository.
-2. Locate the index.html file.
-3. Open index.html in a web browser.
-4. Use the dashboard controls to select indicators, countries and reporting years.
+2. Open the project folder in the terminal.
+3. Make the scripts executable:
+   chmod +x launch.sh install.sh
+4. Run ./launch.sh to start the dashboard.
+5. Alternatively, run ./install.sh to create an application launcher for easy access.
 
 ### Try Omarchy Environment
 
