@@ -45,13 +45,12 @@ The dashboard provides an interactive interface that allows users to:
 
 The application is designed as a browser-based dashboard that runs locally in a web browser without requiring a separate backend server.
 
-Main components
+### Main components
 
-Component| Function
-
-"index.html"| Contains the dashboard interface, data and interactive visualisations.
-
-Web browser| Runs the dashboard and displays its interactive features.
+| Component | Function |
+|---|---|
+| index.html | Contains the dashboard interface, data and interactive visualisations. |
+| Web browser | Runs the dashboard and displays its interactive features. |
 
 Data sources
 
