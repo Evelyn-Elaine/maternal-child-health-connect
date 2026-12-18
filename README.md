@@ -68,7 +68,7 @@ JavaScript handles user selections, retrieves the relevant indicator values and 
 | JavaScript | Handles data processing, user interactions and visualisations. |
 | Web browser | Runs the application and displays the dashboard. |
 
-## Data Sources and Supporting Files
+## 4. Data Sources and Supporting Files
 
 The dashboard uses selected records from two datasets obtained from the World Health Organization (WHO) Global Health Observatory.
 
@@ -103,7 +103,7 @@ Data source: World Health Organization Global Health Observatory (WHO GHO).
 
 https://www.who.int/data/gho
 
-## 4.  HOW TO RUN THE APPLICATION
+## 5.  HOW TO RUN THE APPLICATION
 
 ### Online access
 
@@ -141,7 +141,39 @@ The application was developed and tested in the Try Omarchy Linux environment. I
 
 The project can also be accessed online through GitHub Pages without requiring users to install Omarchy.
 
-## 5.  Limitations
+## 6. Running in Try Omarchy
+
+Maternal and Child Health Connect was developed and tested in the Try Omarchy Linux environment.
+
+Requirements
+
+- Try Omarchy Linux environment
+- Chromium browser
+- Project files downloaded or cloned from GitHub
+
+Setup Instructions
+
+1. Download or clone this repository into your preferred project directory.
+
+2. Open a terminal in the project directory.
+
+3. Make the launch and installation scripts executable:
+   
+   chmod +x launch.sh install.sh
+
+4. To launch the dashboard directly, run:
+   
+   ./launch.sh
+
+5. Alternatively, install the desktop application launcher:
+   
+   ./install.sh
+
+6. Once installed, use the desktop application launcher created by the installation script to open Maternal and Child Health Connect.
+
+The application runs locally in Chromium using app mode.
+
+## 7.  Limitations
 
 - The dashboard currently focuses on two indicators: antenatal care (ANC) coverage and DTP3 immunisation coverage.
 - The availability of data varies across countries and reporting years.
