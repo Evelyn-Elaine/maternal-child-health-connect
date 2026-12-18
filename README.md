@@ -37,7 +37,7 @@ The dashboard provides an interactive interface that allows users to:
 
 
 
-### Country Comparison
+### DPT3 Country Comparison
 
 ![Country comparison](country-comparison.png.jpeg)
 
