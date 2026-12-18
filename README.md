@@ -60,12 +60,13 @@ JavaScript handles user selections, retrieves the relevant indicator values and 
 
 ### Main Components
 
-Component| Function
-"index.html"| Contains the dashboard structure, styling, embedded data and interactive functionality.
-HTML| Defines the dashboard structure.
-CSS| Controls the layout and visual appearance.
-JavaScript| Handles data processing, user interactions and visualisations.
-Web browser| Runs the application and displays the dashboard.
+| Component | Function |
+|---|---|
+| index.html | Contains the dashboard structure, styling, embedded data and interactive functionality. |
+| HTML | Defines the dashboard structure. |
+| CSS | Controls the layout and visual appearance. |
+| JavaScript | Handles data processing, user interactions and visualisations. |
+| Web browser | Runs the application and displays the dashboard. |
 
 ### Data Sources
 
