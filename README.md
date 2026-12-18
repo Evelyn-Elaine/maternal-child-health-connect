@@ -41,23 +41,38 @@ The dashboard provides an interactive interface that allows users to:
 
 ![Country comparison](country-comparison.png.jpeg)
 
-## 3.  SYSTEM DESIGN
+## 3. System Design
 
-The application is designed as a browser-based dashboard that runs locally in a web browser without requiring a separate backend server.
+### Frontend
 
-### Main components
+The frontend is developed using HTML, CSS and JavaScript. It provides the dashboard interface through which users can:
 
-| Component | Function |
-|---|---|
-| index.html | Contains the dashboard interface, data and interactive visualisations. |
-| Web browser | Runs the dashboard and displays its interactive features. |
+- Select maternal and child health indicators.
+- Choose countries and reporting years.
+- Compare indicator values across countries.
+- Explore data through interactive visualisations.
 
-Data sources
+### Backend and Data Processing
+
+The application does not use a separate backend server or database. It follows a client-side architecture, with data embedded in the application and processed directly in the web browser using JavaScript.
+
+JavaScript handles user selections, retrieves the relevant indicator values and updates the dashboard visualisations.
+
+### Main Components
+
+Component| Function
+"index.html"| Contains the dashboard structure, styling, embedded data and interactive functionality.
+HTML| Defines the dashboard structure.
+CSS| Controls the layout and visual appearance.
+JavaScript| Handles data processing, user interactions and visualisations.
+Web browser| Runs the application and displays the dashboard.
+
+### Data Sources
 
 The project uses maternal and child health indicator data from international public health databases, including:
 
-* World Health Organization (WHO)
-* World Bank
+- World Health Organization (WHO).
+- World Bank.
 
 The data support country-level comparisons and reporting-year analysis.
 
