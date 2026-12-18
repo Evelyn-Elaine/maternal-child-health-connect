@@ -1,6 +1,6 @@
 Maternal and Child Health Connect
 
-##1. Project overview
+##1.  Project overview
 
 Maternal and Child Health Connect is an interactive digital health dashboard developed as part of the MSc Global Public Health programme at Deggendorf Institute of Technology.
 
@@ -15,7 +15,7 @@ Users can select countries, choose reporting years, explore individual indicator
 
 The project demonstrates how digital tools can make public health data more accessible and support the monitoring and comparison of maternal and child health indicators.
 
-##2. Demonstration
+##2.  Demonstration
 
 The dashboard provides an interactive interface that allows users to:
 
@@ -41,7 +41,7 @@ The dashboard provides an interactive interface that allows users to:
 
 ![Country comparison](country-comparison.png.jpeg)
 
-##3. System design
+##3.  System design
 
 The application is designed as a browser-based dashboard that runs locally in a web browser without requiring a separate backend server.
 
@@ -60,7 +60,7 @@ The project uses maternal and child health indicator data from international pub
 
 The data support country-level comparisons and reporting-year analysis.
 
-##4. How to run the application
+##4.  How to run the application
 
 Online access
 
@@ -89,7 +89,7 @@ The application was developed and tested in the Try Omarchy Linux environment. I
 
 The project can also be accessed online through GitHub Pages without requiring users to install Omarchy.
 
-##5. Limitations
+##5.  Limitations
 
 - The dashboard currently focuses on two indicators: antenatal care (ANC) coverage and DTP3 immunisation coverage.
 - The availability of data varies across countries and reporting years.
