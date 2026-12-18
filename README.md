@@ -103,7 +103,7 @@ Data source: World Health Organization Global Health Observatory (WHO GHO).
 
 https://www.who.int/data/gho
 
-## 5.  HOW TO RUN THE APPLICATION
+## 5.  How To Run The Application.
 
 ### Online access
 
