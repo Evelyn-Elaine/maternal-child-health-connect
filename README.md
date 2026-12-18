@@ -48,6 +48,7 @@ The application is designed as a browser-based dashboard that runs locally in a 
 Main components
 
 Component| Function
+
 "index.html"| Contains the dashboard interface, data and interactive visualisations.
 
 Web browser| Runs the dashboard and displays its interactive features.
