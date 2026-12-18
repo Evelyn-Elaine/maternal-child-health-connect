@@ -68,14 +68,39 @@ JavaScript handles user selections, retrieves the relevant indicator values and 
 | JavaScript | Handles data processing, user interactions and visualisations. |
 | Web browser | Runs the application and displays the dashboard. |
 
-### Data Sources
+### Data Sources and Supporting Files
 
-The project uses maternal and child health indicator data from international public health databases, including:
+The dashboard uses selected records from two datasets obtained from the World Health Organization (WHO) Global Health Observatory.
 
-- World Health Organization (WHO).
-- World Bank.
+The datasets are provided in JSON format and contain country-level maternal and child health indicator information.
 
-The data support country-level comparisons and reporting-year analysis.
+## Datasets
+
+File| Indicator| WHO Indicator Code
+"anc_data.json"| Antenatal Care (ANC) coverage| WHS4_154
+"DTP3_DATA.JSON"| DTP3 immunization coverage| WHS4_100
+
+## Country Coverage
+
+- ANC: Ghana, Kenya, Nigeria and South Africa.
+- DTP3: Germany, Ghana, Kenya, Nigeria and South Africa.
+
+The original datasets contain a broader range of countries and reporting years than those currently included in the dashboard. The application uses selected records from these datasets.
+
+## Data Handling
+
+The dashboard processes the available indicator values according to the user's selected countries and reporting year. Countries without available values for the selected year are excluded from the average coverage calculation.
+
+## Supporting Files
+
+Both original JSON datasets are included in the repository for transparency and reference:
+
+- "anc_data.json"
+- "DTP3_DATA.JSON"
+
+Data source: World Health Organization Global Health Observatory (WHO GHO).
+
+https://www.who.int/data/gho
 
 ## 4.  HOW TO RUN THE APPLICATION
 
